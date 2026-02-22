@@ -39,6 +39,7 @@ PROJECT_APPS = [
     'owners',
     'locations',
     'reviews',
+    'common',
 ]
 
 INSTALLED_APPS = [

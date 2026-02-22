@@ -3,15 +3,15 @@ from django.db import models
 
 class Review(models.Model):
     author = models.ForeignKey(
-        'Owner',
+        'owners.Owner',
         on_delete=models.CASCADE, # This can be done better
-        related_name='reviews'
+        related_name='author_reviews'
     )
-    tool = models.ForeignKey(
-        'BaseTool',
-        on_delete=models.CASCADE,
-        related_name='reviews'
-    )
+   # tool = models.ForeignKey(
+   #     'BaseTool',
+   #     on_delete=models.CASCADE,
+   #     related_name='reviews'
+   # )
     title = models.CharField(
         max_length=25,
         validators=[

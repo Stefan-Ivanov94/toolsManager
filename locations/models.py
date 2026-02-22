@@ -9,7 +9,7 @@ class Location(models.Model):
         null=True,
     )
     owner = models.ForeignKey(
-        'Owner',
+        'owners.Owner',
         on_delete=models.CASCADE,
         related_name='locations',
     )
