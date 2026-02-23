@@ -1,9 +1,8 @@
 from django.db import models
-from polymorphic.models import PolymorphicModel
 
 
 
-class BaseTool(PolymorphicModel):
+class BaseTool(models.Model):
     brand_name = models.CharField(
         max_length=25,
         unique=True
