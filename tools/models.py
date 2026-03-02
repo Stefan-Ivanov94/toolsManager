@@ -2,6 +2,9 @@ from django.db import models
 
 import datetime
 
+from django.utils.text import slugify
+
+
 class AbstractTool(models.Model):
     brand_name = models.CharField(
         max_length=20,
@@ -18,12 +21,22 @@ class AbstractTool(models.Model):
         blank=True,
         null=True,
     )
+    slug = models.SlugField(
+        max_length=36,
+        blank=True,
+    )
 
     class Meta:
         abstract = True
 
     def __str__(self) -> str:
         return f'{self.brand_name} {self.tool_model}'
+
+    def save(self, *args, **kwargs) -> None:
+        if not self.slug:
+            self.slug = slugify(self.brand_name + ' ' + self.tool_model)
+
+        super(AbstractTool, self).save(*args, **kwargs)
 
 
 class HandTool(AbstractTool):
@@ -50,13 +63,13 @@ class EngineTool(HandTool):
         decimal_places=2,
         help_text='Fuel tank volume in liters.'
     )
-    oil_lifetime = models.PositiveIntegerField(
+    oil_lifetime = models.PositiveSmallIntegerField(
         blank=True,
         default=1,
-        help_text='Oil is considered unfit for work after this many years.'
+        help_text='Maximum recommended oil storage time (in years)'
     )
-    work_time_per_oil_change = models.TimeField(
-        default=datetime.time(25,),
+    work_time_per_oil_change = models.DurationField(
+        default=datetime.timedelta(hours=25),
         help_text='Maximum engine working hours before oil change.',
     )
 
@@ -65,7 +78,7 @@ class OwnerTool(models.Model):
     owner = models.ForeignKey(
         'owners.Owner',
         on_delete=models.CASCADE,
-        related_name='owned_tools'
+        related_name='owner_tools_links'
     )
     tool = models.ForeignKey(
         HandTool,
@@ -79,8 +92,15 @@ class OwnerTool(models.Model):
     )
 
     last_oil_change = models.DateField(
-        auto_now_add=True
+        auto_now_add=True,
+        blank=True,
+        null=True,
     )
-    work_time_since_oil_change = models.TimeField(
-        default=datetime.time(0,0)
+    work_time_since_oil_change = models.DurationField(
+        default=datetime.timedelta(hours=0, minutes=0),
+        blank=True,
+        null=True,
     )
+
+    def __str__(self) -> str:
+        return f'{self.tool} in {self.location}'

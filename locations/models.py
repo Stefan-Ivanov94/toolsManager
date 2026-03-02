@@ -12,7 +12,11 @@ class Location(models.Model):
     owner = models.ForeignKey(
         'owners.Owner',
         on_delete=models.CASCADE,
-        related_name='locations'
+        related_name='locations',
+    )
+    details = models.TextField(
+        blank=True,
+        null=True,
     )
 
     def __str__(self) -> str:

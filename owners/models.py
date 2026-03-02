@@ -8,6 +8,11 @@ class Owner(models.Model):
         max_length=10,
         unique=True,
     )
+    tools = models.ManyToManyField(
+        'tools.HandTool',
+        through="tools.OwnerTool",
+        related_name="owners"
+    )
 
     def __str__(self) -> str:
         return self.name

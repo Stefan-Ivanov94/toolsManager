@@ -6,7 +6,7 @@ class Review(models.Model):
         'owners.Owner',
         on_delete=models.SET_NULL,
         null=True,
-        related_name='reviews'
+        related_name='owner_reviews'
     )
     tool = models.ForeignKey(
         'tools.HandTool',
