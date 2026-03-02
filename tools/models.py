@@ -1,11 +1,12 @@
 from django.db import models
+from polymorphic.models import PolymorphicModel
 
 import datetime
 
 from django.utils.text import slugify
 
 
-class AbstractTool(models.Model):
+class AbstractTool(PolymorphicModel):
     brand_name = models.CharField(
         max_length=20,
         unique=True
@@ -81,7 +82,7 @@ class OwnerTool(models.Model):
         related_name='owner_tools_links'
     )
     tool = models.ForeignKey(
-        HandTool,
+        'HandTool',
         on_delete=models.CASCADE,
     )
 
