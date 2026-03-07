@@ -11,6 +11,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         ('owners', '0001_initial'),
+        ('tools', '0001_initial'),
     ]
 
     operations = [
@@ -19,11 +20,12 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('title', models.CharField(max_length=20, validators=[django.core.validators.MinLengthValidator(4, message='Title must be at least four letters long.')])),
-                ('body', models.TimeField()),
+                ('body', models.TextField()),
                 ('rating', models.DecimalField(decimal_places=2, max_digits=3, validators=[django.core.validators.MinValueValidator(0.0, message='Rating can not be negative.'), django.core.validators.MaxValueValidator(5.0, message='5 is the maximum rating.')])),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
                 ('updated_at', models.DateTimeField(auto_now=True)),
                 ('author', models.ForeignKey(null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='owner_reviews', to='owners.owner')),
+                ('tool', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='reviews', to='tools.handtool')),
             ],
         ),
     ]

@@ -1,3 +1,8 @@
 from django.contrib import admin
 
-# Register your models here.
+from locations.models import Location
+
+
+@admin.register(Location)
+class LocationAdmin(admin.ModelAdmin):
+    list_display = ['name', 'address']
