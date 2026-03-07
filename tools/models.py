@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 from polymorphic.models import PolymorphicModel
 
@@ -105,3 +106,16 @@ class OwnerTool(models.Model):
 
     def __str__(self) -> str:
         return f'{self.tool} in {self.location}'
+
+    def clean(self):
+
+        if isinstance(self.tool, EngineTool):
+            if self.last_oil_change is None or self.work_time_since_oil_change is None:
+                raise ValidationError(
+                    "Engine tool requires last oil change date and engine run time singe last oil change."
+                )
+        else:
+            if self.last_oil_change is not None or self.work_time_since_oil_change is not None:
+                raise ValidationError(
+                    "Only Engine tool requires data regarding oil."
+                )

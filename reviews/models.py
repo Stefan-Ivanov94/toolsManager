@@ -21,7 +21,7 @@ class Review(models.Model):
                 message='Title must be at least four letters long.')
         ]
     )
-    body = models.TimeField()
+    body = models.TextField()
     rating = models.DecimalField(
         max_digits=3,
         decimal_places=2,
