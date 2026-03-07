@@ -35,11 +35,10 @@ ALLOWED_HOSTS = []
 # Application definition
 
 PROJECT_APPS = [
-    'tools',
-    'owners',
     'locations',
+    'owners',
     'reviews',
-    'common',
+    'tools',
 ]
 
 INSTALLED_APPS = [

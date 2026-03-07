@@ -2,9 +2,10 @@ from django.db import models
 
 class Location(models.Model):
     name = models.CharField(
-        max_length=25,
+        max_length=15,
     )
-    details = models.TextField(
+    address = models.CharField(
+        max_length=80,
         blank=True,
         null=True,
     )
@@ -12,6 +13,10 @@ class Location(models.Model):
         'owners.Owner',
         on_delete=models.CASCADE,
         related_name='locations',
+    )
+    details = models.TextField(
+        blank=True,
+        null=True,
     )
 
     def __str__(self) -> str:

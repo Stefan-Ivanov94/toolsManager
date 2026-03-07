@@ -2,10 +2,16 @@ from django.db import models
 
 class Owner(models.Model):
     name = models.CharField(
-        max_length=30,
+        max_length=20,
     )
-    email = models.EmailField(
-        unique=True
+    phone_number = models.CharField(
+        max_length=10,
+        unique=True,
+    )
+    tools = models.ManyToManyField(
+        'tools.HandTool',
+        through="tools.OwnerTool",
+        related_name="owners"
     )
 
     def __str__(self) -> str:
